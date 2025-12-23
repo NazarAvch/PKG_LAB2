@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Метаданные изображений (JPG, GIF, TIF, BMP, PNG, PCX)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Чтение метаданных изображений из папки</h1>
+    <div class="controls">
+      <button id="pickDirBtn">Выбрать папку</button>
+      <input type="text" id="filterInput" placeholder="Фильтр по имени или формату...">
+      <button id="exportCsvBtn" disabled>Экспорт CSV</button>
+      <span id="status"></span>
+    </div>
+  </header>
+
+  <main>
+    <table id="resultTable">
+      <thead>
+        <tr>
+          <th data-key="name">Имя файла</th>
+          <th data-key="format">Формат</th>
+          <th data-key="size">Размер (px)</th>
+          <th data-key="dpi">Разрешение (dpi)</th>
+          <th data-key="bitDepth">Глубина цвета</th>
+          <th data-key="compression">Сжатие</th>
+          <th data-key="extra">Доп. сведения</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <section class="explain">
+      <h2>Пояснения к полям</h2>
+      <ul>
+        <li><strong>Имя файла:</strong> Название файла на диске.</li>
+        <li><strong>Формат:</strong> Тип изображения (jpg/gif/tif/bmp/png/pcx); определяется по сигнатуре, не по расширению.</li>
+        <li><strong>Размер (px):</strong> Ширина × высота в пикселях — берётся из заголовков (IHDR для PNG, SOF для JPEG, экраны GIF, IFD для TIFF, BITMAPINFOHEADER для BMP, PCX header).</li>
+        <li><strong>Разрешение (dpi):</strong> Точки на дюйм (X/Y). Если не задано в метаданных — «—». PNG использует pHYs (единицы — метры), JPEG — EXIF/JFIF (dpi), TIFF — теги ResolutionUnit/XResolution/YResolution.</li>
+        <li><strong>Глубина цвета:</strong> Бит/пиксель или бит/канал × число каналов (например, 8×3=24 bpp для RGB). Зависит от формата и подтипа (indexed, grayscale, alpha).</li>
+        <li><strong>Сжатие:</strong> Тип сжатия (например, JPEG baseline/progressive; PNG — DEFLATE; GIF — LZW; TIFF — по тегу; BMP чаще без сжатия).</li>
+        <li><strong>Доп. сведения:</strong> Формат‑специфичные детали: матрицы квантования JPEG (размеры DQT), число цветов в палитре GIF, PNG color type, TIFF теги и т.п.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Для максимальной скорости парсятся только заголовки. Выбор папки требует браузера с поддержкой File System Access API (Chrome/Edge).</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
